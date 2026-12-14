@@ -16,8 +16,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--crema:#FBF6EC;--arena:#EFE3CC;--carbon:#1D2130;--chispa:#FF5A2C;--chispa-osc:#E2461B;--menta:#1FB58F;--gris:#5E6270;--linea:#E4D8C2;--r:22px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--crema:#FBF6EC;--arena:#EFE3CC;--carbon:#1D2130;--chispa:#FF5A2C;--chispa-osc:#E2461B;--menta:#1FB58F;--gris:#5E6270;--linea:#E4D8C2;--chispa-txt:#C7401A;--r:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[id]{scroll-margin-top:80px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--carbon);color:var(--crema);padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}.skip:focus{top:12px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--carbon);outline-offset:3px;border-radius:6px}
 body{margin:0;background:var(--crema);color:var(--carbon);font:17px/1.6 Inter,system-ui,sans-serif}
 h1,h2,h3,.brand{font-family:"Bricolage Grotesque",Inter,sans-serif;font-stretch:92%;letter-spacing:-.02em;line-height:1.05}
 a{color:inherit}
@@ -27,10 +29,10 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:24px}
 .brand img{width:36px;height:34px}.brand b{font-weight:400;color:var(--chispa)}
 nav{display:flex;gap:22px;font-size:15px;font-weight:500}nav a{text-decoration:none;color:var(--gris)}nav a:hover{color:var(--carbon)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--chispa);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;transition:background .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--chispa);color:#fff;text-decoration:none;font-size:19px;font-weight:700;line-height:1.2;padding:14px 22px;border-radius:999px;transition:background .2s,transform .2s}
 .btn:hover{background:var(--chispa-osc);transform:translateY(-1px)}
 .btn.line{background:none;color:var(--carbon);box-shadow:inset 0 0 0 2px var(--carbon)}.btn.line:hover{background:var(--carbon);color:var(--crema)}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--chispa);margin-bottom:12px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--chispa-txt);margin-bottom:12px}
 section{padding:84px 0}
 h2{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px;font-weight:700;max-width:18ch}
 .lead{color:var(--gris);font-size:19px;max-width:60ch;margin:0 0 36px}
@@ -38,7 +40,7 @@ h2{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px;font-weight:700;max-width:18
 .hero{padding:56px 0 72px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
 .hero h1{font-size:clamp(42px,6.4vw,76px);margin:0 0 20px;font-weight:800}
-.hero h1 span{color:var(--chispa)}
+.hero h1 span{color:var(--chispa-osc)}
 .hero p{font-size:19px;color:var(--gris);max-width:52ch;margin:0 0 28px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.chips span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--arena)}
@@ -55,7 +57,7 @@ h2{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px;font-weight:700;max-width:18
 /* services */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tile{background:#fff;border-radius:var(--r);padding:26px;border:1px solid var(--linea)}
-.tile .ico{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--chispa);font-size:15px;margin-bottom:14px}
+.tile .ico{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--chispa-txt);font-size:15px;margin-bottom:14px}
 .tile h3{font-size:23px;margin:0 0 8px;font-weight:700}.tile p{margin:0;color:var(--gris);font-size:16px}
 /* casos */
 .casos{background:var(--carbon);color:var(--crema)}
@@ -71,11 +73,11 @@ h2{font-size:clamp(32px,4.6vw,50px);margin:0 0 14px;font-weight:700;max-width:18
 input[type=range]{width:100%;accent-color:var(--chispa)}
 .res{background:var(--carbon);color:var(--crema);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;justify-content:center}
 .res output{font-family:"Bricolage Grotesque",sans-serif;font-size:68px;font-weight:800;color:var(--menta);line-height:1}
-.res p{font-size:13px;color:#B9BCC7;margin:12px 0 0}
+.res p{font-size:13px;color:#B9BCC7;margin:12px 0 0}.res .eq{display:block;margin-top:8px;font-size:16px;color:var(--crema)}
 /* metodo */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:n}
 .steps div{border-top:3px solid var(--carbon);padding-top:16px}
-.steps div:before{counter-increment:n;content:"0" counter(n);font-family:"Bricolage Grotesque";font-weight:800;font-size:28px;color:var(--chispa)}
+.steps div:before{counter-increment:n;content:"0" counter(n);font-family:"Bricolage Grotesque";font-weight:800;font-size:28px;color:var(--chispa-osc)}
 .steps h3{font-size:21px;margin:6px 0}.steps p{margin:0;color:var(--gris);font-size:15px}
 /* faq */
 details{background:#fff;border:1px solid var(--linea);border-radius:16px;padding:18px 22px;margin-bottom:10px;max-width:760px}
@@ -84,30 +86,40 @@ summary:after{content:"+";color:var(--chispa);font-size:24px;line-height:1}detai
 details p{margin:10px 0 0;color:var(--gris)}
 /* contacto */
 .contact .box{background:var(--chispa);color:#fff;border-radius:32px;padding:48px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
-.contact h2{color:#fff}.contact p{margin:0 0 24px;opacity:.92}
+.contact h2{color:#fff}.contact p{margin:0 0 24px;font-size:20px;font-weight:700}
 .contact .btn{background:var(--carbon)}.contact .btn:hover{background:#000}
-.contact .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.contact .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.contact .btn.line:hover{background:#fff;color:var(--carbon)}
 .contact img{width:180px}
-footer{padding:30px 0 50px;color:var(--gris);font-size:14px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{padding:30px 0 90px;color:var(--gris);font-size:14px}footer a{color:var(--carbon)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .wa{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2);z-index:20}
 .wa svg{width:30px;height:30px}
+.only-menu{display:none}header.open .only-menu{display:block}
+.menu-btn{display:none;background:none;border:0;padding:10px;margin-left:auto;cursor:pointer;color:var(--carbon)}.menu-btn svg{display:block;width:26px;height:26px}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}.reveal.visible{opacity:1;transform:none}
 @media (max-width:900px){
  nav{display:none}.hero .wrap,.panel,.contact .box{grid-template-columns:1fr}
  .grid,.grid.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
  .contact img{width:130px}.hero{padding-top:30px}section{padding:64px 0}
+ .menu-btn{display:block}header .wrap{gap:10px}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:68px;background:var(--crema);border-bottom:1px solid var(--linea);padding:6px 22px 14px}
+ header.open nav a{padding:12px 0;font-size:17px;color:var(--carbon);border-top:1px solid var(--linea)}
+ .kata{width:min(210px,60%);margin-bottom:-26px}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.panel{padding:22px}.contact .box{padding:34px 24px}.res output{font-size:56px}}
+@media (max-width:420px){.brand{font-size:21px}.brand img{width:30px;height:28px}header .btn{font-size:17px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
+<a class="skip" href="#main">Saltar al contenido</a>
+<header id="top"><div class="wrap">
  <a class="brand" href="#inicio"><img src="logo.svg" alt="" width="36" height="34">cataliza <b>lab</b></a>
- <nav aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#casos">Casos de uso</a><a href="#impacto">Calculadora</a><a href="#metodo">Cómo trabajamos</a><a href="#preguntas">Preguntas</a></nav>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+ <nav id="menu" aria-label="Navegación principal"><a href="#servicios">Servicios</a><a href="#casos">Casos de uso</a><a href="#impacto">Calculadora</a><a href="#metodo">Cómo trabajamos</a><a href="#preguntas">Preguntas</a><a href="#contacto" class="only-menu">Contacto</a></nav>
  <a class="btn" href="#contacto">Hablemos</a>
 </div></header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero" id="inicio"><div class="wrap">
  <div>
   <span class="eyebrow">Automatización · Web · Marketing</span>
@@ -165,7 +177,7 @@ footer{padding:30px 0 50px;color:var(--gris);font-size:14px}footer .wrap{display
    <label for="hours">Horas a la semana en tareas repetidas, por persona: <b id="hval">8</b></label><input id="hours" type="range" min="1" max="30" value="8">
    <label for="percent">Parte que se puede automatizar: <b id="rval">40%</b></label><input id="percent" type="range" min="10" max="80" value="40">
   </div>
-  <div class="res"><small>Horas recuperadas al mes</small><output id="result" aria-live="polite">69 h</output><p>Estimado orientativo con 4.33 semanas por mes. No es una garantía de ahorro.</p></div>
+  <div class="res"><small>Horas recuperadas al mes</small><output id="result" aria-live="polite">69 h</output><span class="eq" id="eq">≈ 9 jornadas de 8 horas</span><p>Estimado orientativo con 4.33 semanas por mes. No es una garantía de ahorro.</p></div>
  </div>
 </div></section>
 
@@ -192,20 +204,21 @@ footer{padding:30px 0 50px;color:var(--gris);font-size:14px}footer .wrap{display
  <div>
   <h2>¿Lo platicamos?</h2>
   <p>Luis Mendoza · México · +52 56 2748 5289</p>
-  <div class="actions"><a class="btn" href="https://wa.me/525627485289?text=Hola%2C%20me%20interesan%20los%20servicios%20de%20Cataliza%20Lab">Escribir por WhatsApp</a><a class="btn line" href="tel:+525627485289">Llamar</a></div>
+  <div class="actions"><a class="btn" href="https://wa.me/525627485289?text=Hola%2C%20me%20interesan%20los%20servicios%20de%20Cataliza%20Lab" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn line" href="tel:+525627485289">Llamar</a></div>
  </div>
- <img src="kata.svg" alt="" width="180">
+ <img src="kata.svg" alt="" width="180" height="206" loading="lazy">
 </div></div></section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Cataliza Lab</span><span>Automatización, sitios web y marketing</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Cataliza Lab · Automatización, sitios web y marketing</span><a href="tel:+525627485289">+52 56 2748 5289</a></div></footer>
 
-<a class="wa" href="https://wa.me/525627485289?text=Hola%2C%20me%20interesan%20los%20servicios%20de%20Cataliza%20Lab" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<a class="wa" href="https://wa.me/525627485289?text=Hola%2C%20me%20interesan%20los%20servicios%20de%20Cataliza%20Lab" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 
 <script>
 const $=id=>document.getElementById(id);
-function calc(){const p=+$("people").value,h=+$("hours").value,r=+$("percent").value;$("pval").textContent=p;$("hval").textContent=h;$("rval").textContent=r+"%";$("result").textContent=Math.round(p*h*r/100*4.33)+" h"}
+function calc(){const p=+$("people").value,h=+$("hours").value,r=+$("percent").value,x=p*h*r/100*4.33,t=x<10?Math.round(x*10)/10:Math.round(x),d=Math.round(x/8);$("pval").textContent=p;$("hval").textContent=h;$("rval").textContent=r+"%";$("percent").setAttribute("aria-valuetext",r+" por ciento");$("result").textContent=t.toLocaleString("es-MX")+" h";$("eq").textContent=x<8?"Menos de una jornada de 8 horas":"≈ "+d.toLocaleString("es-MX")+(d===1?" jornada":" jornadas")+" de 8 horas"}
 ["people","hours","percent"].forEach(id=>$(id).addEventListener("input",calc));calc();
+(function(){const hd=$("top"),b=hd.querySelector(".menu-btn");const set=o=>{hd.classList.toggle("open",o);b.setAttribute("aria-expanded",o);b.setAttribute("aria-label",o?"Cerrar menú":"Abrir menú")};b.addEventListener("click",()=>set(!hd.classList.contains("open")));$("menu").addEventListener("click",e=>{if(e.target.closest("a"))set(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&hd.classList.contains("open")){set(false);b.focus()}})})();
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if("IntersectionObserver"in window&&!still){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");ob.unobserve(e.target)}}));document.querySelectorAll(".tile,.panel,.steps div").forEach(e=>{e.classList.add("reveal");ob.observe(e)})}
 (function(){const s=document.querySelectorAll(".flow .step");if(still)return s.forEach(e=>e.classList.add("on"));let i=1;setInterval(()=>{i=i%s.length+1;s.forEach((e,k)=>e.classList.toggle("on",k<i))},1300)})();
